@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up</title>
+<style>
+  /*body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to right, #e0eafc, #cfdef3);
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    color: #4338ca;
+  }
+
+  .signup-card {
+    background: #fff;
+    padding: 35px 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 380px;
+    max-width: 100%;
+    color: brown;
+  }
+
+  .signup-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  label {
+    font-size: 13px;
+    color: #444;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 4px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  input:focus, select:focus {
+    border-color: #4f46e5;
+    outline: none;
+  }
+
+  .error {
+    color: red;
+    font-size: 12px;
+    margin: 0 0 10px;
+    display: none;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s;
+  }
+
+  button:hover {
+    background: #4338ca;
+  }
+
+  button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+  }
+
+  .footer-text {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .footer-text a {
+    color: #4f46e5;
+    text-decoration: none;
+  }
+
+  .success-msg {
+    color: green;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+  }*/
+
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a18cd1, #84fab0);
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.signup-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 400px;
+    max-width: 100%;
+}
+
+.signup-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #6d28d9;
+    font-size: 28px;
+}
+
+label {
+    font-size: 13px;
+    color: #444;
+    display: block;
+    margin-bottom: 4px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+    outline: none;
+}
+
+.error {
+    color: #ef4444;
+    font-size: 12px;
+    margin-bottom: 10px;
+    display: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #8b5cf6, #ec4899);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+.footer-text {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.footer-text a {
+    color: #8b5cf6;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.success-msg {
+    color: #10b981;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="signup-card">
+  <h2>Create Account</h2>
+
+  <form id="signupForm">
+
+    <label>First Name</label>
+    <input type="text" id="firstName">
+    <div class="error" id="firstNameError">First name is required</div>
+
+    <label>Last Name</label>
+    <input type="text" id="lastName">
+    <div class="error" id="lastNameError">Last name is required</div>
+
+    <label>Email Address</label>
+    <input type="email" id="email">
+    <div class="error" id="emailError">Enter a valid email</div>
+
+    <label>Phone Number</label>
+    <input type="text" id="phone" maxlength="10">
+    <div class="error" id="phoneError">Enter a valid 10-digit number</div>
+
+    <label>State</label>
+    <select id="state">
+      <option value="">Select State</option>
+    </select>
+    <div class="error" id="stateError">Please select a state</div>
+
+    <label>District</label>
+    <select id="district" disabled>
+      <option value="">Select District</option>
+    </select>
+    <div class="error" id="districtError">Please select a district</div>
+
+    <label>Area / City</label>
+    <select id="area" disabled>
+      <option value="">Select Area</option>
+    </select>
+    <div class="error" id="areaError">Please select an area</div>
+
+    <label>Password</label>
+    <input type="password" id="password">
+    <div class="error" id="passwordError">Password must be at least 8 characters</div>
+
+    <label>Confirm Password</label>
+    <input type="password" id="confirmPassword">
+    <div class="error" id="confirmPasswordError">Passwords do not match</div>
+
+    <button type="submit" id="submitBtn">Create Account</button>
+
+    <div class="success-msg" id="successMsg">Account created successfully! Redirecting...</div>
+  </form>
+
+  <div class="footer-text">
+    Already have an account? <a href="login.html">Sign In</a>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   This frontend matches your ACTUAL backend exactly:
+   - Base URL: http://localhost:8080  (no /api prefix — your
+     @RequestMapping("/users") is mounted at the root)
+   - POST /users          -> create account (Usercontroller.saveUser)
+   - There is NO /locations endpoint in your backend, so state/
+     district/area options below are static JS data, not fetched.
+   - Your User entity has no "confirmPassword" field, so that
+     value is checked only in the browser and never sent to the
+     server.
+========================================================= */
+
+const API_BASE = 'http://localhost:8080';
+
+/* ---------- Static location data (your backend has no lookup API) ---------- */
+const locationData = {
+  "Tamil Nadu": {
+    "Chennai": ["Adyar", "T. Nagar", "Velachery"],
+    "Coimbatore": ["RS Puram", "Gandhipuram"],
+    "Madurai": ["Anna Nagar", "K.K. Nagar"]
+  },
+  "Karnataka": {
+    "Bengaluru": ["Koramangala", "Indiranagar", "Whitefield"],
+    "Mysuru": ["Gokulam", "Vijayanagar"]
+  },
+  "Maharashtra": {
+    "Mumbai": ["Andheri", "Bandra", "Dadar"],
+    "Pune": ["Kothrud", "Hinjewadi"]
+  }
+};
+
+const stateEl = document.getElementById('state');
+const districtEl = document.getElementById('district');
+const areaEl = document.getElementById('area');
+
+function loadStates() {
+  Object.keys(locationData).forEach(state => {
+    const opt = document.createElement('option');
+    opt.value = state;
+    opt.textContent = state;
+    stateEl.appendChild(opt);
+  });
+}
+loadStates();
+
+stateEl.addEventListener('change', function() {
+  districtEl.innerHTML = '<option value="">Select District</option>';
+  areaEl.innerHTML = '<option value="">Select Area</option>';
+  districtEl.disabled = true;
+  areaEl.disabled = true;
+
+  const selectedState = stateEl.value;
+  if (!selectedState) return;
+
+  Object.keys(locationData[selectedState]).forEach(district => {
+    const opt = document.createElement('option');
+    opt.value = district;
+    opt.textContent = district;
+    districtEl.appendChild(opt);
+  });
+  districtEl.disabled = false;
+});
+
+districtEl.addEventListener('change', function() {
+  areaEl.innerHTML = '<option value="">Select Area</option>';
+  areaEl.disabled = true;
+
+  const selectedState = stateEl.value;
+  const selectedDistrict = districtEl.value;
+  if (!selectedDistrict) return;
+
+  locationData[selectedState][selectedDistrict].forEach(area => {
+    const opt = document.createElement('option');
+    opt.value = area;
+    opt.textContent = area;
+    areaEl.appendChild(opt);
+  });
+  areaEl.disabled = false;
+});
+
+/* ---------- Form validation and submit ---------- */
+document.getElementById('signupForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  let valid = true;
+
+  function show(id, condition) {
+    document.getElementById(id).style.display = condition ? 'block' : 'none';
+    if (condition) valid = false;
+  }
+
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const state = stateEl.value;
+  const district = districtEl.value;
+  const area = areaEl.value;
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+
+  show('firstNameError', !firstName);
+  show('lastNameError', !lastName);
+  show('emailError', !/^\S+@\S+\.\S+$/.test(email));
+  show('phoneError', !/^\d{10}$/.test(phone));
+  show('stateError', !state);
+  show('districtError', !district);
+  show('areaError', !area);
+  show('passwordError', password.length < 8);
+  show('confirmPasswordError', password !== confirmPassword || !confirmPassword);
+
+  if (!valid) return;
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Creating account...';
+
+  // Matches your User entity fields exactly. "district" maps to
+  // the entity's "city" field since there's no separate district column.
+  // confirmPassword is NOT sent — your backend has no such field.
+  const payload = {
+    firstName,
+    lastName,
+    email,
+    phone,
+    state,
+    city: district,
+    area,
+    pincode: 0,
+    password
+  };
+
+  try {
+    const res = await fetch(`${API_BASE}/users`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      alert('Signup failed. Please try again.');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Create Account';
+      return;
+    }
+
+    // Usercontroller.saveUser returns the created User object directly
+    await res.json();
+
+    document.getElementById('successMsg').style.display = 'block';
+    setTimeout(function() {
+      window.location.href = 'login.html';
+    }, 1500);
+
+  } catch (err) {
+    alert('Could not reach server. Please check your connection and try again.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Create Account';
+  }
+});
+</script>
+
+</body>
+</html>
